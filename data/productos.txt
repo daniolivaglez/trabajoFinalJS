@@ -1,0 +1,74 @@
+[
+    {
+        "nombre": "TP-Link VIGI C540-W V1 Torreta Cámara de seguridad IP Interior y exterior 2560 x 1440 Pixeles Techo/pared",
+        "descripcion": "Tipo: Cámara de seguridad IP, Colocación soportada: Interior y exterior, Tecnología de conectividad: Inalámbrico y alámbrico.",
+        "imagen": "../images/producto1.jpg",
+        "precio": 89
+    },
+    {
+        "nombre": "TP-Link VIGI C540 Torreta Cámara de seguridad IP Interior y exterior 2560 x 1440 Pixeles Techo/pared",
+        "descripcion": "Tipo: Cámara de seguridad IP, Colocación soportada: Interior y exterior, Tecnología de conectividad: Alámbrico",
+        "imagen": "../images/producto2.jpg",
+        "precio": 79
+    },
+    {
+        "nombre": "EZVIZ HB8 Esférico Cámara de seguridad IP Exterior 2560 x 1440 Pixeles Techo/pared",
+        "descripcion": "Cámara de seguridad IP Exterior",
+        "imagen": "../images/producto3.jpg",
+        "precio": 120
+    },
+    {
+        "nombre": "Detector de movimiento con cámara AJAX MOTIONCAM",
+        "descripcion": "Ajax MotionCam es un sensor infrarrojo pasivo con registro fotográfico de eventos que funciona conectado al nuevo Ajax Hub 2",
+        "imagen": "../images/producto4.jpg",
+        "precio": 95
+    },
+    {
+        "nombre": "SIGA-PHD Edwards EST",
+        "descripcion": "Detector Inteligente Multisensor de Humo y Calor.",
+        "imagen": "../images/producto5.png",
+        "precio": 65
+    },
+    {
+        "nombre": "Sirena De Alarma Bitonal SIR24B Cofem",
+        "descripcion": "Sirena de interior y exterior para conectarse directamente a la salida de sirena de las centrales o módulos de relés",
+        "imagen": "../images/producto6.png",
+        "precio": 35
+    },
+    {
+        "nombre": "Central de incendios convencional 2 Zonas",
+        "descripcion": "Central de incendios convencional de 2 zonas MIRA M402C, concebida para pequeñas y medianas instalaciones de alarma y detección.",
+        "imagen": "../images/producto7.png",
+        "precio": 180
+    },
+    {
+        "nombre": "Pulsador de alarma convencional rearmable PUCAR Cofem",
+        "descripcion": "Pulsador de alarma rearmable para sistema de alarma de incendios convencional de la marca COFEM modelo PUCAR",
+        "imagen": "../images/producto8.png",
+        "precio": 25
+    },
+    {
+        "nombre": "801PHEX Tyco",
+        "descripcion": "Detector de humo y calor",
+        "imagen": "../images/producto9.png",
+        "precio": 45
+    },
+    {
+        "nombre": "Detector de Monóxido de Carbono (CO) SCO SCO Cofem",
+        "descripcion": "Sensor detector de difusión de monóxido de carbono (CO) con base de conexión, para sistema COsensor diseñado según la norma europea EN 50545-1 y certificado",
+        "imagen": "../images/producto10.png",
+        "precio": 70
+    },
+    {
+        "nombre": "Señal “Extintor”- Rr1 10 Unidades. RR1-10 Exfaex",
+        "descripcion": "Señal \"EXTINTOR\" fotoluminiscente fabricada en PVC, según norma UNE23035-4",
+        "imagen": "../images/producto11.png",
+        "precio": 15
+    },
+    {
+        "nombre": "Detector de humos inteligente de Netatmo",
+        "descripcion": "Detector de humos con célula fotoeléctrica (óptica) que mejora la seguridad de tu hogar",
+        "imagen": "../images/producto12.png",
+        "precio": 99
+    }
+]

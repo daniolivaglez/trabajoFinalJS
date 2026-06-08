@@ -1,0 +1,20 @@
+[
+    {
+        "titulo": "Danny Sistemas amplía su catálogo de cámaras IP",
+        "fecha": "2025-03-10",
+        "descripcion": "Incorporamos nuevos modelos de cámaras IP con visión nocturna y resolución 4K para vigilancia profesional.",
+        "imagen": "images/producto1.jpg"
+    },
+    {
+        "titulo": "Nuevo plan de mantenimiento anual para empresas",
+        "fecha": "2025-02-22",
+        "descripcion": "Lanzamos un plan que incluye revisión periódica de cámaras, alarmas y sistemas de control de acceso, con respuesta prioritaria ante incidencias.",
+        "imagen": "images/producto5.png"
+    },
+    {
+        "titulo": "Inauguramos nueva sede en Málaga centro",
+        "fecha": "2025-01-15",
+        "descripcion": "Abrimos una nueva oficina en el centro de Málaga para atender mejor a nuestros clientes y reducir los tiempos de instalación.",
+        "imagen": "images/malaga.png"
+    }
+]

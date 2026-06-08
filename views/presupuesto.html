@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <!-- Metadatos -->
+        <meta charset="UTF-8">
+        <meta name="robots" content="index,follow">
+        <meta name="Author" content="Dani Oliva">
+        <meta name="description" content="Solicite un presupuesto personalizado para sistemas de seguridad, control de acceso y antiincendios en Danny Sistemas">
+        <meta name="keywords" content="web, curso HTML, crear web">
+        <meta name="locality" content="malaga,andalucia,spain,europa">
+        <meta name="category" content="Programación web">
+        <!-- Enlace al archivo de estilos CSS
+        Las rutas cambian al estar dentro de la carpeta views-->
+        <link rel="stylesheet" href="../css/estilos.css">
+        <!-- Título de la página-->
+        <title>Danny Sistemas</title>
+    </head>
+    <body>
+        <!-- Encabezado de la página -->
+        <header>
+            <!-- Contenedor del encabezado -->
+            <div class="container">
+                <!-- Contenido del encabezado -->
+                <div class="header-content">
+                    <a href="../index.html"><img src="../images/malaga.png" alt="logo" width="100"></a>
+                    <nav class="nav-menu">
+                        <a href="../index.html">Inicio</a>
+                        <a href="galeria.html">Galería</a>
+                        <!-- Enlace a la página de presupuesto con la clase active para indicar que es la página actual-->
+                        <a class="active" href="presupuesto.html">Presupuesto</a>
+                        <a href="contacto.html">Contacto</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+        <main>
+            <div class="container">
+                <section id="presupuesto-content">
+                    <h2>Presupuesto</h2>
+                    <p>Complete el siguiente formulario para obtener un presupuesto:</p>
+                    <!-- Form dividido en dos fieldsets. Ya no usamos required ni pattern del HTML: lo valida js/validacion.js -->
+                    <!-- Añadimon onsubmit para llamar a validar() y, si devuelve false, el formulario no se envía -->
+                    <form id="presupuesto-form" name="presupuesto" method="get" action="#" onsubmit="return validar()">
+
+                        <!-- Fieldset para agrupar los datos del cliente -->
+                        <fieldset id="datos-contacto">
+                            <!-- Usamos legend para el título del grupo de campos -->
+                            <legend>Datos de contacto</legend>
+
+                            <label for="nombre">Nombre:</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Introduzca su nombre" autofocus>
+
+                            <label for="apellidos">Apellidos:</label>
+                            <input type="text" id="apellidos" name="apellidos" placeholder="Introduzca sus apellidos">
+
+                            <label for="telefono">Teléfono:</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="Introduzca su teléfono: 123456789">
+
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" placeholder="Introduzca su email">
+                        </fieldset>
+
+                        <!-- En este fieldset se agrupan los datos del presuepuesto -->
+                        <fieldset id="datos-presupuesto">
+                            <legend>Presupuesto</legend>
+
+                            <!-- Select donde cada option tiene su precio en data-precio para que se lea en presupuesto.js -->
+                            <label for="producto">Producto:</label>
+                            <select id="producto" name="producto">
+                                <option value="" data-precio="0">-- Seleccione un producto --</option>
+                                <option value="camara-vigi" data-precio="89">Cámara IP TP-Link VIGI C540-W (89 €)</option>
+                                <option value="camara-ezviz" data-precio="120">Cámara IP EZVIZ HB8 (120 €)</option>
+                                <option value="detector-ajax" data-precio="95">Detector con cámara AJAX MotionCam (95 €)</option>
+                                <option value="central-incendios" data-precio="180">Central de incendios 2 zonas (180 €)</option>
+                                <option value="detector-netatmo" data-precio="99">Detector de humos Netatmo (99 €)</option>
+                            </select>
+
+                            <!-- Input para introducir el número de meses de plazo y calcular el descuento -->
+                            <label for="plazo">Plazo de pago (meses):</label>
+                            <input type="number" id="plazo" name="plazo" min="1" max="12" value="1">
+
+                            <!-- Conjunto de extras donde cada extra es un checkbox con su precio en data-precio -->
+                            <p class="titulo-extras">Extras:</p>
+                            <div id="extras">
+                                <div class="linea-extra">
+                                    <input type="checkbox" id="extra-instalacion" class="extra" data-precio="150">
+                                    <label for="extra-instalacion">Instalación incluida (+150 €)</label>
+                                </div>
+                                <div class="linea-extra">
+                                    <input type="checkbox" id="extra-garantia" class="extra" data-precio="80">
+                                    <label for="extra-garantia">Garantía extendida (+80 €)</label>
+                                </div>
+                                <div class="linea-extra">
+                                    <input type="checkbox" id="extra-mantenimiento" class="extra" data-precio="200">
+                                    <label for="extra-mantenimiento">Mantenimiento anual (+200 €)</label>
+                                </div>
+                            </div>
+
+                            <!-- En el output está el precio total calculado en tiempo real en presupuesto.js -->
+                            <p class="linea-total">Total estimado: <output id="presupuesto-total" for="producto plazo">0 €</output></p>
+                        </fieldset>
+
+                        <input type="checkbox" id="acepto-politica" name="politica">
+                        <label for="acepto-politica">Acepto la <a href="politica-de-privacidad.html">política de privacidad</a></label>
+
+                        <!-- Botón reset para limpiar el formulario -->
+                        <button type="reset">Limpiar</button>
+                        <!-- Botón submit para enviar los datos del formulario -->
+                        <button type="submit">Enviar</button>
+                    </form>
+                </section>
+            </div>
+        </main>
+        <!-- Pie de página de la página -->
+        <footer>
+            <!-- Contenedor del pie de página -->
+            <div class="container">
+                <!-- Contenido del pie de página -->
+                <div class="footer-content">
+                    <!-- Usamos un div para cada item del contenido del pie de página con la misma clase-->
+                    <div class="footer-content-item">
+                        <!-- Aquí primero añadimos las redes sociales de la empresa usando un listado de enlaces -->
+                        <h3>Redes sociales</h3>
+                        <ul>
+                            <!-- Enlaces en modo lista con imágenes de los logos
+                             para que se muestren en horizontal.
+                             Las redes sociales no las he creado, simplemente he puesto el nombre de la empresa
+                             que he visto que la de instagram sí existe -->
+                            <li><a href="https://www.x.com/dannysistemas"><img src="../images/xlogo.png" alt="X (Twitter)" width="24" height="24"> X</a></li>
+                            <li><a href="https://www.instagram.com/dannysistemas"><img src="../images/instagramlogo.png" alt="Instagram" width="24" height="24"> Instagram</a></li>
+                            <li><a href="https://www.linkedin.com/dannysistemas"><img src="../images/linkeidlogo.png" alt="LinkedIn" width="24" height="24"> LinkedIn</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-content-item">
+                        <!-- Aquí añadimos la información legal de la empresa usando un parrafo con enlaces a las diferentes políticas de la empresa-->
+                        <h3>Información legal</h3>
+                        <p>
+                            <a href="#cookies" class="footer-content-item-link">Política de cookies</a>
+                            <a href="#politica-de-privacidad" class="footer-content-item-link">Política de privacidad</a>
+                            <a href="#terminos-y-condiciones" class="footer-content-item-link">Términos y condiciones</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>Derechos reservados &copy; 2025 Danny Sistemas</p>
+                </div>
+            </div>
+        </footer>
+        <!-- cargamos primero jQuery y luego validacion.js para validar y presupuesto.js para calcular el total -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+        <script src="../js/validacion.js"></script>
+        <script src="../js/presupuesto.js"></script>
+    </body>
+</html>
