@@ -18,7 +18,7 @@ function validar_telefono(valor) {
 
 // Función para validar el correo siguiendo la expresión regular
 function validar_email(valor) {
-    var patron = /^[a-z0-9_]+_[a-z0-9]+@[a-z]+\.[a-z]{3}$/;
+    var patron = /^[a-z0-9._-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
     return patron.test(valor);
 }
 
@@ -44,9 +44,9 @@ function validar() {
         presupuesto.telefono.focus();
         return false;
     }
-    // Comprobamos que el email tiene que seguir el patrón del ejemplo (dani_oliva@correo.com)
+    // Comprobamos que el email tiene que seguir el patrón del ejemplo (daniolivasek10@gmail.com)
     if (!validar_email(presupuesto.email.value)) {
-        alert("Introduce un email válido (ejemplo: dani_oliva@correo.com).");
+        alert("Introduce un email válido (ejemplo: daniolivasek10@gmail.com).");
         presupuesto.email.focus();
         return false;
     }

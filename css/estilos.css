@@ -315,6 +315,11 @@ footer {
     background-color: #2980b9;
 }
 
+/* Separamos el botón Enviar del botón Limpiar para que no estén pegados */
+#presupuesto-form button + button {
+    margin-top: 0.75rem;
+}
+
 /* Cuando el texto no es válido, se muestra de rojo el border*/
 #presupuesto-form input:invalid:not(:placeholder-shown),
 #presupuesto-form textarea:invalid:not(:placeholder-shown) {
@@ -468,11 +473,13 @@ footer {
     box-shadow: 0 6px 12px #00000026;
 }
 
-/* limitamos el tamaño de la imagen y la recortamos con object-fit cover */
+/* mostramos la imagen entera con object-fit contain sobre un fondo suave para que no se recorte */
 .noticia img {
     width: 100%;
     height: 200px;
-    object-fit: cover;
+    object-fit: contain;
+    background-color: #f8f9fa;
+    padding: 0.75rem;
     border-radius: 4px;
     margin-bottom: 1rem;
 }
