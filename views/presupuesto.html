@@ -36,11 +36,11 @@
         <main>
             <div class="container">
                 <section id="presupuesto-content">
-                    <h2>Presupuesto</h2>
+                    <h1>Presupuesto</h1>
                     <p>Complete el siguiente formulario para obtener un presupuesto:</p>
                     <!-- Form dividido en dos fieldsets. Ya no usamos required ni pattern del HTML: lo valida js/validacion.js -->
-                    <!-- Añadimon onsubmit para llamar a validar() y, si devuelve false, el formulario no se envía -->
-                    <form id="presupuesto-form" name="presupuesto" method="get" action="#" onsubmit="return validar()">
+                    <!-- El envío se controla desde validacion.js con el evento submit, no con onsubmit -->
+                    <form id="presupuesto-form" name="presupuesto" method="get" action="#">
 
                         <!-- Fieldset para agrupar los datos del cliente -->
                         <fieldset id="datos-contacto">
@@ -101,7 +101,7 @@
                         </fieldset>
 
                         <input type="checkbox" id="acepto-politica" name="politica">
-                        <label for="acepto-politica">Acepto la <a href="politica-de-privacidad.html">política de privacidad</a></label>
+                        <label for="acepto-politica">Acepto la <a href="#politica-de-privacidad">política de privacidad</a></label>
 
                         <!-- Botón reset para limpiar el formulario -->
                         <button type="reset">Limpiar</button>
@@ -120,7 +120,7 @@
                     <!-- Usamos un div para cada item del contenido del pie de página con la misma clase-->
                     <div class="footer-content-item">
                         <!-- Aquí primero añadimos las redes sociales de la empresa usando un listado de enlaces -->
-                        <h3>Redes sociales</h3>
+                        <h2>Redes sociales</h2>
                         <ul>
                             <!-- Enlaces en modo lista con imágenes de los logos
                              para que se muestren en horizontal.
@@ -133,7 +133,7 @@
                     </div>
                     <div class="footer-content-item">
                         <!-- Aquí añadimos la información legal de la empresa usando un parrafo con enlaces a las diferentes políticas de la empresa-->
-                        <h3>Información legal</h3>
+                        <h2>Información legal</h2>
                         <p>
                             <a href="#cookies" class="footer-content-item-link">Política de cookies</a>
                             <a href="#politica-de-privacidad" class="footer-content-item-link">Política de privacidad</a>

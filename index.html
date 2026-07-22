@@ -35,12 +35,14 @@
                 </div>
             </div>
         </header>
-        <!-- Contenedor principal de la página -->
+        <!-- Main: zona central de la página. Envuelve el contenedor para que con flexbox
+             empuje el footer hasta el fondo aunque haya poco contenido -->
+        <main>
         <div class="container">
             <!-- Sección de bienvenida donde se presenta la página-->
             <section id="bienvenido">
-                <!-- Título de la sección -->
-                <h2>Bienvenido a Danny Sistemas</h2>
+                <!-- Título principal de la página -->
+                <h1>Bienvenido a Danny Sistemas</h1>
                 <p>Empresa dedicada a la venta de productos de seguridad y control de acceso.</p>
             </section>
             <!-- Sección sobre nosotros donde usaremos un grid para la información de la empresa-->
@@ -90,6 +92,7 @@
                 <div id="noticias-container"></div>
             </section>
         </div>
+        </main>
         <!-- Pie de página de la página -->
         <footer>
             <!-- Contenedor del pie de página -->
@@ -99,7 +102,7 @@
                     <!-- Usamos un div para cada item del contenido del pie de página con la misma clase-->
                     <div class="footer-content-item">
                         <!-- Aquí primero añadimos las redes sociales de la empresa usando un listado de enlaces -->
-                        <h3>Redes sociales</h3>
+                        <h2>Redes sociales</h2>
                         <ul>
                             <!-- Enlaces en modo lista con imágenes de los logos
                              para que se muestren en horizontal.
@@ -112,7 +115,7 @@
                     </div>
                     <div class="footer-content-item">
                         <!-- Aquí añadimos la información legal de la empresa usando un parrafo con enlaces a las diferentes políticas de la empresa-->
-                        <h3>Información legal</h3>
+                        <h2>Información legal</h2>
                         <p>
                             <a href="#cookies" class="footer-content-item-link">Política de cookies</a>
                             <a href="#politica-de-privacidad" class="footer-content-item-link">Política de privacidad</a>

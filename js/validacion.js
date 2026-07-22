@@ -22,40 +22,77 @@ function validar_email(valor) {
     return patron.test(valor);
 }
 
-// Cada función se llama al enviar el formulario y comprueba los campos uno a uno; 
-// si alguno falla avisa con un alert, pone el foco en él con focus 
-// y devuelve false para que el formulario no se envíe
+// Muestra un mensaje de error justo debajo del campo indicado.
+// Reutiliza el span si ya existe y, si no, lo crea a continuación del campo.
+function mostrar_error(id_campo, mensaje) {
+    var error = $("#error-" + id_campo);
+    if (error.length === 0) {
+        error = $("<span class='error-mensaje' id='error-" + id_campo + "'></span>");
+        var campo = $("#" + id_campo);
+        // En los checkbox el texto va en una etiqueta justo después del campo,
+        // así que ponemos el error detrás de esa etiqueta para que no quede en medio
+        if (campo.is(":checkbox")) {
+            campo.next("label").after(error);
+        } else {
+            campo.after(error);
+        }
+    }
+    error.text(mensaje);
+}
+
+// Borra todos los mensajes de error y el de éxito antes de cada validación
+function limpiar_mensajes() {
+    $(".error-mensaje").text("");
+    $("#mensaje-exito").remove();
+}
+
+// Comprueba los campos uno a uno; por cada campo incorrecto muestra el error
+// debajo del campo. Devuelve true solo si todos los campos son válidos.
 function validar() {
-    // COmprobamos el nombre
+    limpiar_mensajes();
+    var valido = true;
+
+    // Comprobamos el nombre
     if (!validar_nombre(presupuesto.nombre.value)) {
-        alert("Introduce un nombre válido (solo letras, máximo 15).");
-        presupuesto.nombre.focus();
-        return false;
+        mostrar_error("nombre", "Introduce un nombre válido (solo letras, máximo 15).");
+        valido = false;
     }
     // Comprobamos los apellidos
     if (!validar_apellidos(presupuesto.apellidos.value)) {
-        alert("Introduce unos apellidos válidos (solo letras, máximo 40).");
-        presupuesto.apellidos.focus();
-        return false;
+        mostrar_error("apellidos", "Introduce unos apellidos válidos (solo letras, máximo 40).");
+        valido = false;
     }
     // Comprobamos que el teléfono tiene que tener 9 números
     if (!validar_telefono(presupuesto.telefono.value)) {
-        alert("El teléfono tiene que tener 9 números.");
-        presupuesto.telefono.focus();
-        return false;
+        mostrar_error("telefono", "El teléfono tiene que tener 9 números.");
+        valido = false;
     }
-    // Comprobamos que el email tiene que seguir el patrón del ejemplo (daniolivasek10@gmail.com)
+    // Comprobamos que el email sigue el patrón del ejemplo (daniolivasek10@gmail.com)
     if (!validar_email(presupuesto.email.value)) {
-        alert("Introduce un email válido (ejemplo: daniolivasek10@gmail.com).");
-        presupuesto.email.focus();
-        return false;
+        mostrar_error("email", "Introduce un email válido (ejemplo: daniolivasek10@gmail.com).");
+        valido = false;
     }
     // Obligamos a marcar la casilla de la política de privacidad
-    if (presupuesto.politica.checked == false) {
-        alert("Tienes que aceptar la política de privacidad.");
-        presupuesto.politica.focus();
-        return false;
+    if (presupuesto.politica.checked === false) {
+        mostrar_error("acepto-politica", "Tienes que aceptar la política de privacidad.");
+        valido = false;
     }
-    // Si todo es correcto se envía el formulario
-    return true;
+
+    return valido;
 }
+
+// Enganchamos el envío del formulario en lugar de usar onsubmit en el HTML.
+$(document).ready(function () {
+    $("#presupuesto-form").on("submit", function (evento) {
+        // Evitamos el envío real porque no hay servidor: así controlamos el aviso desde js
+        evento.preventDefault();
+
+        // Si todos los datos son correctos avisamos al usuario de que se ha enviado
+        if (validar()) {
+            var exito = $("<p id='mensaje-exito'>El formulario se ha enviado correctamente. Nos pondremos en contacto contigo.</p>");
+            $("#presupuesto-form").append(exito);
+            // Limpiamos el formulario tras el envío correcto
+            this.reset();
+        }
+    });
+});

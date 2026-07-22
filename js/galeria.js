@@ -1,21 +1,21 @@
 // Con la función cargamos los productos y los pintamos en la galería
 function cargar_galeria() {
-    // llamada ajax usando jquery igual que para las noticias
+    // llamada ajax usando jquery igual que para las noticias, leyendo un archivo JSON
     $.ajax({
-        url: '../data/productos.txt',
+        url: '../data/productos.json',
         type: 'GET',
-        success: function (data) {
-            // convertimos el texto del archivo en un array de js
-            objeto_json = eval("(" + data + ")");
+        // indicamos que el archivo es JSON para que jquery lo convierta solo en objeto
+        dataType: 'json',
+        success: function (productos) {
             var cadena = "";
             // recorremos el array y montamos una cadena de html
-            for (i = 0; i < objeto_json.length; i++) {
+            for (var i = 0; i < productos.length; i++) {
                 cadena = cadena + "<div class='gallery-grid-item'>";
-                cadena = cadena + "<img src='" + objeto_json[i].imagen + "' alt='" + objeto_json[i].nombre + "'>";
+                cadena = cadena + "<img src='" + productos[i].imagen + "' alt='" + productos[i].nombre + "'>";
                 cadena = cadena + "<div class='gallery-grid-item-info'>";
-                cadena = cadena + "<h3>" + objeto_json[i].nombre + "</h3>";
-                cadena = cadena + "<p>" + objeto_json[i].descripcion + "</p>";
-                cadena = cadena + "<p class='precio-producto'>" + objeto_json[i].precio + " €</p>";
+                cadena = cadena + "<h3>" + productos[i].nombre + "</h3>";
+                cadena = cadena + "<p>" + productos[i].descripcion + "</p>";
+                cadena = cadena + "<p class='precio-producto'>" + productos[i].precio + " €</p>";
                 cadena = cadena + "</div>";
                 cadena = cadena + "</div>";
             }
@@ -35,9 +35,9 @@ function cargar_galeria() {
                 });
             });
         },
-        // mandamos un alert si ocurre algún error
+        // mostramos un mensaje en la propia página si ocurre algún error (sin alert)
         error: function (xhr, status) {
-            alert('Disculpe, existió un problema');
+            $("#galeria-grid").html("<p>Disculpe, en este momento no se pueden mostrar los productos.</p>");
         }
     });
 }
